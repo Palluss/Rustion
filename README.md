@@ -1,14 +1,14 @@
-![Rustion • Windows e Kubuntu x64](docs/rustion/brand/cover.png)
+![Rustion](docs/rustion/brand/cover.png)
 
 <p align="center">
   <a href="https://github.com/Palluss/Rustion/releases"><strong>Downloads</strong></a> ·
   <a href="#windows">Windows</a> ·
-  <a href="#kubuntu">Kubuntu</a> ·
+  <a href="#linux">Linux</a> ·
   <a href="#personalização">Personalização</a> ·
   <a href="#código-e-licenças">Código e licenças</a>
 </p>
 
-**Rustion** é um fork do [Thorium M159 de gz83](https://github.com/gz83/thorium/releases/tag/M159.0.8154.74) para quem quer experimentar o navegador com um perfil separado. O inicializador, escrito em Rust, verifica o processador antes de abrir o Thorium. No Kubuntu, você também pode escolher as cinco cores do ícone do atalho.
+**Rustion** é um fork do [Thorium de gz83](https://github.com/gz83/thorium) para quem quer experimentar o navegador com um perfil separado. O inicializador, escrito em Rust, verifica o processador antes de abrir o Thorium. No Linux com KDE, você também pode escolher as cinco cores do ícone do atalho.
 
 A reescrita em Rust é gradual. Nesta prévia, o Thorium original continua responsável pelas páginas, pelo JavaScript e pela renderização com Chromium, Blink e V8.
 
@@ -17,7 +17,7 @@ A reescrita em Rust é gradual. Nesta prévia, o Thorium original continua respo
 - **AVX2** é a escolha para processadores com AVX2, FMA e F16C, como o Ryzen 5 5600X usado nos testes.
 - **AVX-512** exige também as extensões F, CD, VL, BW e DQ ativas. Se a máquina não oferecer todas elas, use AVX2.
 
-As duas opções são para x86-64. A prévia AVX2 abriu uma página de teste no Kubuntu 26.04. A AVX-512 passou nos testes de seleção de CPU e recusou a execução em uma máquina incompatível. Falta medir a navegação em hardware AVX-512.
+As duas opções são para x86-64. A prévia AVX2 abriu uma página de teste no Linux com KDE Plasma. A AVX-512 passou nos testes de seleção de CPU e recusou a execução em uma máquina incompatível. Falta medir a navegação em hardware AVX-512.
 
 ## Windows
 
@@ -29,7 +29,9 @@ Get-FileHash -Algorithm SHA256 .\Rustion*.exe
 
 Quando os valores coincidirem, abra o executável. A primeira versão para Windows está em preparação. Os arquivos de código-fonte do GitHub não são instaladores.
 
-## Kubuntu
+## Linux
+
+A prévia para Linux usa pacotes Debian x64, APT e KDialog.
 
 Baixe o **.deb do Rustion**, o **.deb do Thorium M159** e o arquivo **SHA256SUMS**. Escolha a mesma variante nos dois pacotes. O APT identifica as duas variantes do Thorium pelo mesmo nome e número de versão.
 
@@ -55,7 +57,7 @@ Para experimentar as cores no navegador e salvar o SVG, baixe o [editor de ícon
 
 ## Código e licenças
 
-- [Inicializador em Rust para Kubuntu](rustion/kubuntu.rs) e [testes](rustion/tests.rs)
+- [Inicializador em Rust para Linux](rustion/kubuntu.rs) e [testes](rustion/tests.rs)
 - [Logotipo em SVG](logos/Rustion/rustion.svg) e [ícones para o aplicativo](logos/Rustion)
 - [Código e documentação originais do Thorium M159](https://github.com/gz83/thorium/tree/M159.0.8154.74)
 

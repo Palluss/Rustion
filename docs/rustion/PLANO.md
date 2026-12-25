@@ -1,4 +1,4 @@
-# Rustion 0.1.0 Preview • Kubuntu x86-64
+# Rustion 0.1.0 Preview • Linux x86-64
 Entregar um inicializador nativo em Rust para o Thorium M159 com perfil próprio e ícone configurável no KDE. Preservar sandbox e perfil do usuário. Medir a partida antes de atribuir ganhos ao navegador.
 
 1. Validar os motores AVX2 e AVX-512 e a base de testes. Separar versão, perfil e identidade.
