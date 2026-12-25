@@ -19,7 +19,7 @@ test -f "$motor" && test -f "$app" && sha256sum --ignore-missing -c SHA256SUMS &
 sudo apt install "./$motor" "./$app"
 ```
 
-Se já usa Thorium compatível, verifique a variante instalada antes de instalar apenas o Rustion. O motor vem de `/opt/chromium.org/thorium/thorium` e recebe atualizações separadamente. O inicializador Rust verifica as instruções da CPU antes de abrir o motor. A otimização por conjunto de instruções está no Thorium original. A prévia não inclui Windows.
+Se já usa Thorium compatível, verifique a variante instalada antes de instalar apenas o Rustion. O motor vem de `/opt/chromium.org/thorium/thorium` e recebe atualizações separadamente. O inicializador Rust verifica as instruções da CPU antes de abrir o motor. A otimização por conjunto de instruções está no Thorium original. Este guia cobre os pacotes do Kubuntu.
 
 Abra **Rustion (Preview)** pelo menu do KDE. Para trocar o ícone, clique com o botão direito no atalho e escolha **Personalizar ícone**. Também é possível informar as cores na ordem topo, esquerda, direita, anel e centro.
 
