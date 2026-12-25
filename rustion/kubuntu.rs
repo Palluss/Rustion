@@ -12,7 +12,7 @@ use std::{
 };
 
 type Palette<'a> = [&'a str; 5];
-const SVG: &str = include_str!("../logos/Rustrium/rustrium.svg");
+const SVG: &str = include_str!("../logos/Rustion/rustion.svg");
 const BROWN: [&str; 5] = ["#75402B", "#B76C43", "#E6AD79", "#321B13", "#A8522A"];
 const BLUE: [&str; 5] = ["#1967D2", "#669DF6", "#AECBFA", "#000000", "#1A73E8"];
 const MULTI: [&str; 5] = ["#DA5141", "#138677", "#F2B547", "#FFF3D9", "#38519E"];
@@ -63,9 +63,9 @@ fn dialog(title: &str, args: &[&str]) -> io::Result<Option<String>> {
 fn customize() -> io::Result<Option<[String; 5]>> {
     const MENU: [&str; 10] = [
         "--menu",
-        "Ícone do Rustrium",
+        "Ícone do Rustion",
         "brown",
-        "Rustrium",
+        "Rustion",
         "blue",
         "Thorium",
         "multi",
@@ -73,7 +73,7 @@ fn customize() -> io::Result<Option<[String; 5]>> {
         "custom",
         "Escolher cinco cores",
     ];
-    let choice = dialog("Rustrium", &MENU)?;
+    let choice = dialog("Rustion", &MENU)?;
     let preset = match choice.as_deref() {
         None => return Ok(None),
         Some("brown") => BROWN,
@@ -115,12 +115,12 @@ fn desktop(exe: &Path, icon: &Path) -> io::Result<String> {
     Ok(format!(
         "[Desktop Entry]\n\
 Type=Application\n\
-Name=Rustrium (Preview)\n\
+Name=Rustion (Preview)\n\
 Comment=Thorium M159 com perfil separado\n\
 Exec=\"{bin}\"\n\
 Icon={icon}\n\
 Categories=Network;WebBrowser;\n\
-StartupWMClass=Rustrium\n\
+StartupWMClass=Rustion\n\
 Actions=Customize;\n\n\
 [Desktop Action Customize]\n\
 Name=Personalizar ícone\n\
@@ -200,7 +200,7 @@ fn recover(dir: &File, draft: &Path, pending: &Path, prefs: &Path) -> io::Result
 }
 
 fn configure(data: &Path, exe: &Path, selection: Option<Palette>) -> io::Result<()> {
-    let icons = data.join("rustrium");
+    let icons = data.join("rustion");
     let apps = data.join("applications");
     fs::create_dir_all(&icons)?;
     let dir = File::open(&icons)?;
@@ -209,8 +209,8 @@ fn configure(data: &Path, exe: &Path, selection: Option<Palette>) -> io::Result<
     let menu = File::open(&apps)?;
     let prefs = icons.join("palette");
     let pending = icons.join(".palette.tmp");
-    let shortcut = apps.join("rustrium.desktop");
-    let draft = apps.join(".rustrium.desktop.tmp");
+    let shortcut = apps.join("rustion.desktop");
+    let draft = apps.join(".rustion.desktop.tmp");
     let image = icons.join(".icon.tmp");
     recover(&dir, &draft, &pending, &prefs)?;
     discard(&image)?;
@@ -251,29 +251,56 @@ fn configure(data: &Path, exe: &Path, selection: Option<Palette>) -> io::Result<
     dir.sync_all()
 }
 
-fn engine(exe: &Path, avx2: bool) -> io::Result<PathBuf> {
-    if !avx2 {
+fn supported(avx2: bool, fma_f16c: bool, skx: bool) -> bool {
+    avx2 && fma_f16c && (!cfg!(avx512) || skx)
+}
+
+// Keep the launcher baseline-safe so it can reject incompatible CPUs before exec.
+fn cpu_supported() -> bool {
+    use std::is_x86_feature_detected as has;
+    supported(
+        has!("avx2"),
+        has!("fma") && has!("f16c"),
+        has!("avx512f")
+            && has!("avx512cd")
+            && has!("avx512vl")
+            && has!("avx512bw")
+            && has!("avx512dq"),
+    )
+}
+
+fn engine(exe: &Path, compatible: bool) -> io::Result<PathBuf> {
+    if !compatible {
         return Err(Error::new(
             ErrorKind::Unsupported,
-            "Thorium M159 requer AVX2",
+            if cfg!(avx512) {
+                "Rustion requer AVX-512 SKX, AVX2, FMA e F16C"
+            } else {
+                "Rustion requer AVX2, FMA e F16C"
+            },
         ));
     }
-    if exe == Path::new("/usr/lib/rustrium/rustrium") {
+    if exe == Path::new("/usr/lib/rustion/rustion") {
         return Ok(PathBuf::from("/opt/chromium.org/thorium/thorium"));
     }
     Ok(exe
         .parent()
         .ok_or_else(|| invalid("Executável inválido"))?
-        .join("packages/m159/opt/chromium.org/thorium/thorium"))
+        .join(if cfg!(avx512) {
+            "packages/m159-avx512"
+        } else {
+            "packages/m159"
+        })
+        .join("opt/chromium.org/thorium/thorium"))
 }
 
 fn launch(home: &Path, exe: &Path, smoke: bool) -> io::Result<()> {
-    let bin = engine(exe, std::is_x86_feature_detected!("avx2"))?;
+    let bin = engine(exe, cpu_supported())?;
     let mut cmd = Command::new(&bin);
     let mut profile = OsString::from("--user-data-dir=");
-    profile.push(home.join(".config/rustrium-preview"));
+    profile.push(home.join(".config/rustion-preview"));
     cmd.arg(profile).args([
-        "--class=Rustrium",
+        "--class=Rustion",
         "--no-first-run",
         "--no-default-browser-check",
     ]);
@@ -282,7 +309,7 @@ fn launch(home: &Path, exe: &Path, smoke: bool) -> io::Result<()> {
             "--headless",
             "--disable-background-networking",
             "--dump-dom",
-            "data:text/html,<title>Rustrium M159</title>",
+            "data:text/html,<title>Rustion M159</title>",
         ]);
     }
     let e = cmd.exec();
@@ -350,7 +377,7 @@ fn dispatch(
 
 fn main() {
     if let Err(error) = run() {
-        eprintln!("Rustrium: {error}");
+        eprintln!("Rustion: {error}");
         std::process::exit(1);
     }
 }

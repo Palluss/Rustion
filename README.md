@@ -1,8 +1,8 @@
-# Rustrium Preview
+# Rustion Preview
 
-![Rustrium](logos/Rustrium/rustrium-128.png)
+![Rustion](logos/Rustion/rustion-128.png)
 
-[Instalação e código Rust](rustrium/README.md) · [Baixar a prévia para Kubuntu](https://github.com/FutureBilionare/Rustrium/releases/tag/v0.1.0-preview.1)
+[Instalação e código Rust](rustion/README.md) · [Baixar a prévia para Kubuntu](https://github.com/FutureBilionare/Rustion/releases/tag/v0.1.0-preview.1)
 
 Esta prévia usa o Thorium de gz83 como motor externo. A documentação original da versão M159 segue abaixo.
 

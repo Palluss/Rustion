@@ -1,11 +1,11 @@
-Package: rustrium-preview
+Package: rustion-preview
 Version: 0.1.0~preview1
 Architecture: amd64
 Section: web
 Priority: optional
 Maintainer: FutureBilionare <258031898+FutureBilionare@users.noreply.github.com>
 Depends: thorium-browser (>= 159.0.8154.74-1), kdialog, libc6 (>= 2.39), libgcc-s1
-Homepage: https://github.com/FutureBilionare/Rustrium
+Homepage: https://github.com/FutureBilionare/Rustion
 Description: Rust launcher for Thorium with a separate KDE profile and icon
  Requires an AVX2-capable CPU and a compatible Thorium installation.
  The browser engine is provided separately by thorium-browser.

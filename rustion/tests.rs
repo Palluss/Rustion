@@ -24,13 +24,17 @@ fn palette() -> io::Result<()> {
 #[test]
 fn engine_paths() -> io::Result<()> {
     assert_eq!(
-        engine(Path::new("/usr/lib/rustrium/rustrium"), true)?,
+        engine(Path::new("/usr/lib/rustion/rustion"), true)?,
         Path::new("/opt/chromium.org/thorium/thorium")
     );
-    let exe = Path::new("/tmp/ó a/rustrium");
+    let exe = Path::new("/tmp/ó a/rustion");
     assert_eq!(
         engine(exe, true)?,
-        Path::new("/tmp/ó a/packages/m159/opt/chromium.org/thorium/thorium")
+        Path::new(if cfg!(avx512) {
+            "/tmp/ó a/packages/m159-avx512/opt/chromium.org/thorium/thorium"
+        } else {
+            "/tmp/ó a/packages/m159/opt/chromium.org/thorium/thorium"
+        })
     );
     assert!(engine(exe, false).is_err());
     assert!(engine(Path::new("/"), true).is_err());
@@ -51,11 +55,11 @@ fn desktop_paths() -> io::Result<()> {
 
 #[test]
 fn persistence() -> io::Result<()> {
-    let data = env::temp_dir().join(format!("rustrium test {}", std::process::id()));
+    let data = env::temp_dir().join(format!("rustion test {}", std::process::id()));
     fs::create_dir(&data)?;
     let exe = Path::new("/tmp/exec");
-    let prefs = data.join("rustrium/palette");
-    let entry = data.join("applications/rustrium.desktop");
+    let prefs = data.join("rustion/palette");
+    let entry = data.join("applications/rustion.desktop");
     configure(&data, exe, None)?;
     assert_eq!(fs::read_to_string(&prefs)?, BROWN.join(" "));
     configure(&data, exe, Some(BLUE))?;
@@ -103,12 +107,12 @@ fn persistence() -> io::Result<()> {
 
 #[test]
 fn recovery() -> io::Result<()> {
-    let data = env::temp_dir().join(format!("rustrium recovery {}", std::process::id()));
+    let data = env::temp_dir().join(format!("rustion recovery {}", std::process::id()));
     fs::create_dir(&data)?;
     let exe = Path::new("/tmp/exec");
-    let prefs = data.join("rustrium/palette");
-    let pending = data.join("rustrium/.palette.tmp");
-    let draft = data.join("applications/.rustrium.desktop.tmp");
+    let prefs = data.join("rustion/palette");
+    let pending = data.join("rustion/.palette.tmp");
+    let draft = data.join("applications/.rustion.desktop.tmp");
     configure(&data, exe, None)?;
     fs::write(&pending, "partial")?;
     fs::write(&draft, "partial")?;
@@ -130,7 +134,7 @@ fn recovery() -> io::Result<()> {
 
 #[test]
 fn cli() -> io::Result<()> {
-    let data = env::temp_dir().join(format!("rustrium cli {}", std::process::id()));
+    let data = env::temp_dir().join(format!("rustion cli {}", std::process::id()));
     fs::create_dir(&data)?;
     let call = |mode: &str, args: &[&str]| {
         dispatch(
@@ -154,7 +158,7 @@ fn cli() -> io::Result<()> {
     assert!(call("--colors", &["#000000"; 6]).is_err());
     assert!(call("--bad", &[]).is_err());
     call("--colors", &BLUE)?;
-    let prefs = data.join("rustrium/palette");
+    let prefs = data.join("rustion/palette");
     assert_eq!(fs::read_to_string(&prefs)?, BLUE.join(" "));
     let full = format!("{:256}", BLUE.join(" "));
     fs::write(&prefs, &full)?;
@@ -163,9 +167,17 @@ fn cli() -> io::Result<()> {
     assert!(read_palette(&prefs).is_err());
     fs::remove_file(&prefs)?;
     fs::create_dir(&prefs)?;
-    let shortcut = data.join("applications/rustrium.desktop");
+    let shortcut = data.join("applications/rustion.desktop");
     let before = fs::read(&shortcut)?;
     assert!(call("--colors", &MULTI).is_err());
     assert_eq!(fs::read(&shortcut)?, before);
     fs::remove_dir_all(data)
+}
+
+#[test]
+fn cpu_requirements() {
+    assert!(supported(true, true, true));
+    assert!(!supported(false, true, true));
+    assert!(!supported(true, false, true));
+    assert_eq!(supported(true, true, false), !cfg!(avx512));
 }
