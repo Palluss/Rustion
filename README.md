@@ -21,19 +21,21 @@ As duas opções são para x86-64. A prévia AVX2 abriu uma página de teste no 
 
 ## Windows
 
-Na [página de versões](https://github.com/Palluss/Rustion/releases), procure o arquivo **.exe** correspondente ao seu processador. Confira o SHA-256 do arquivo com o valor publicado em **SHA256SUMS**. No PowerShell, abra a pasta de downloads e execute:
+No Windows 11 x64, baixe o inicializador [AVX2](https://github.com/Palluss/Rustion/releases/download/v0.1.0-preview.1/Rustion-Preview-0.1.0-AVX2.exe) ou [AVX-512](https://github.com/Palluss/Rustion/releases/download/v0.1.0-preview.1/Rustion-Preview-0.1.0-AVX512.exe) e o [arquivo de verificação](https://github.com/Palluss/Rustion/releases/download/v0.1.0-preview.1/SHA256SUMS). Confira o SHA-256 do arquivo com o valor publicado em **SHA256SUMS**. No PowerShell, abra a pasta de downloads e execute:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\Rustion*.exe
 ```
 
-Quando os valores coincidirem, abra o executável. A primeira versão para Windows está em preparação. Os arquivos de código-fonte do GitHub não são instaladores.
+Quando os valores coincidirem, abra o executável. Na primeira abertura, ele baixa cerca de 381 MB do Thorium, confere o arquivo e cria um perfil separado. Reserve 1,5 GB livres. O motor desta prévia é fixo e o Rustion não o atualiza automaticamente.
+
+Os EXEs não têm assinatura digital. Os testes foram feitos no Wine. O motor AVX2 iniciou, mas a janela fechou. A navegação no Windows nativo ainda precisa ser validada. Consulte o [guia do Windows](rustion/windows/README.md) para ver as pastas usadas, os testes e a remoção.
 
 ## Linux
 
 A prévia para Linux usa pacotes Debian x64, APT e KDialog.
 
-Baixe o **.deb do Rustion**, o **.deb do Thorium M159** e o arquivo **SHA256SUMS**. Escolha a mesma variante nos dois pacotes. O APT identifica as duas variantes do Thorium pelo mesmo nome e número de versão.
+Baixe [os dois pacotes .deb e o SHA256SUMS](rustion/README.md#instalar). Escolha a mesma variante nos dois pacotes. O APT identifica as duas variantes do Thorium pelo mesmo nome e número de versão.
 
 Abra o terminal na pasta dos downloads. Para AVX-512, troque `AVX2` por `AVX512` na primeira linha.
 
