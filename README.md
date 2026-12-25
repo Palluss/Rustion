@@ -1,4 +1,4 @@
-![Rustion](docs/rustion/brand/cover.png)
+![Rustion](docs/rustion/brand/rustion.png)
 
 <p align="center">
   <a href="https://github.com/Palluss/Rustion/releases"><strong>Downloads</strong></a> ·
