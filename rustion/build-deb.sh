@@ -19,7 +19,7 @@ sed -i "s/~preview1$/~preview1+${variant,,}/;s/AVX2-capable/$variant-capable/" "
 install -Dm644 rustion/debian/rustion.desktop "$root/usr/share/applications/rustion.desktop"
 install -Dm644 logos/Rustion/rustion.svg "$root/usr/share/icons/hicolor/scalable/apps/rustion.svg"
 install -Dm644 logos/Rustion/NOTICE.txt "$doc/copyright"
-printf '\nLauncher: FutureBilionare, 2026. GPL-3.0-only.\n' >> "$doc/copyright"
+printf '\nLauncher: Palluss, 2026. GPL-3.0-only.\n' >> "$doc/copyright"
 cat logos/Rustion/GPL-3.0.txt >> "$doc/copyright"
 install -Dm644 rustion/README.md "$doc/README.md"
 mkdir -p "$(dirname "$bin")" release

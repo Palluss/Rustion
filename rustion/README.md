@@ -6,10 +6,10 @@ O inicializador em Rust abre o Thorium com um perfil próprio em `~/.config/rust
 
 Use Kubuntu 26.04 amd64. Escolha **um par** de arquivos na mesma variante. Os dois motores do Thorium usam o mesmo nome de pacote Debian e a mesma versão. O APT não distingue a variante da CPU.
 
-- **AVX2** requer AVX2, FMA e F16C. Baixe [Rustion AVX2](https://github.com/FutureBilionare/Rustion/releases/download/v0.1.0-preview.1/rustion-preview_0.1.0-preview1_AVX2_amd64.deb) e [Thorium AVX2](https://github.com/gz83/thorium/releases/download/M159.0.8154.74/thorium-browser_159.0.8154.74_AVX2.deb).
-- **AVX-512** requer também AVX512F, CD, VL, BW e DQ. Baixe [Rustion AVX-512](https://github.com/FutureBilionare/Rustion/releases/download/v0.1.0-preview.1/rustion-preview_0.1.0-preview1_AVX512_amd64.deb) e [Thorium AVX-512](https://github.com/gz83/thorium/releases/download/M159.0.8154.74/thorium-browser_159.0.8154.74_AVX512.deb).
+- **AVX2** requer AVX2, FMA e F16C. Baixe [Rustion AVX2](https://github.com/Palluss/Rustion/releases/download/v0.1.0-preview.1/rustion-preview_0.1.0-preview1_AVX2_amd64.deb) e [Thorium AVX2](https://github.com/gz83/thorium/releases/download/M159.0.8154.74/thorium-browser_159.0.8154.74_AVX2.deb).
+- **AVX-512** requer também AVX512F, CD, VL, BW e DQ. Baixe [Rustion AVX-512](https://github.com/Palluss/Rustion/releases/download/v0.1.0-preview.1/rustion-preview_0.1.0-preview1_AVX512_amd64.deb) e [Thorium AVX-512](https://github.com/gz83/thorium/releases/download/M159.0.8154.74/thorium-browser_159.0.8154.74_AVX512.deb).
 
-Baixe [SHA256SUMS](https://github.com/FutureBilionare/Rustion/releases/download/v0.1.0-preview.1/SHA256SUMS) na mesma pasta. Para a segunda opção, troque AVX2 por AVX512 na primeira linha. Em uma instalação nova, execute nesta pasta.
+Baixe [SHA256SUMS](https://github.com/Palluss/Rustion/releases/download/v0.1.0-preview.1/SHA256SUMS) na mesma pasta. Para a segunda opção, troque AVX2 por AVX512 na primeira linha. Em uma instalação nova, execute nesta pasta.
 
 ```bash
 cpu=AVX2

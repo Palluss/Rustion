@@ -1,7 +1,7 @@
 ![Rustion • Windows e Kubuntu x64](docs/rustion/brand/cover.png)
 
 <p align="center">
-  <a href="https://github.com/FutureBilionare/Rustion/releases"><strong>Downloads</strong></a> ·
+  <a href="https://github.com/Palluss/Rustion/releases"><strong>Downloads</strong></a> ·
   <a href="#windows">Windows</a> ·
   <a href="#kubuntu">Kubuntu</a> ·
   <a href="#personalização">Personalização</a> ·
@@ -21,7 +21,7 @@ As duas opções são para x86-64. A prévia AVX2 abriu uma página de teste no 
 
 ## Windows
 
-Na [página de versões](https://github.com/FutureBilionare/Rustion/releases), procure o arquivo **.exe** correspondente ao seu processador. Confira o SHA-256 do arquivo com o valor publicado em **SHA256SUMS**. No PowerShell, abra a pasta de downloads e execute:
+Na [página de versões](https://github.com/Palluss/Rustion/releases), procure o arquivo **.exe** correspondente ao seu processador. Confira o SHA-256 do arquivo com o valor publicado em **SHA256SUMS**. No PowerShell, abra a pasta de downloads e execute:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\Rustion*.exe
