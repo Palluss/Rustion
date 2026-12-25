@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Rustrium (Preview)
+Comment=Launch Thorium with a separate profile
+Comment[pt_BR]=Abrir o Thorium com um perfil separado
+Exec=/usr/lib/rustrium/rustrium
+Icon=rustrium
+Categories=Network;WebBrowser;
+StartupWMClass=Rustrium
+Actions=Customize;
+
+[Desktop Action Customize]
+Name=Customize icon
+Name[pt_BR]=Personalizar ícone
+Exec=/usr/lib/rustrium/rustrium --customize

@@ -1,0 +1,4 @@
+Rustrium — 2026-12-25
+Brown palette adaptation of gz83/thorium M159.0.8154.74 logos/NEW/product_logo.svg.
+Original artwork copyright (c) 2021-2026 Alexander Frick (Alex313031).
+SPDX-License-Identifier: GPL-3.0-only

@@ -1,3 +1,13 @@
+# Rustrium Preview
+
+![Rustrium](logos/Rustrium/rustrium-128.png)
+
+[Instalação e código Rust](rustrium/README.md) · [Baixar a prévia para Kubuntu](https://github.com/FutureBilionare/Rustrium/releases/tag/v0.1.0-preview.1)
+
+Esta prévia usa o Thorium de gz83 como motor externo. A documentação original da versão M159 segue abaixo.
+
+---
+
 [![GitHub tag (latest SemVer)](https://img.shields.io/github/v/tag/alex313031/thorium?label=Version%3A)](https://github.com/Alex313031/thorium/releases)
 [![GitHub](https://img.shields.io/github/license/alex313031/thorium?color=green&label=License%3A)](https://github.com/Alex313031/thorium/blob/main/LICENSE.md)
 [![GitHub commit activity](https://img.shields.io/github/commit-activity/w/alex313031/thorium?color=blueviolet&label=Commit%20Activity%3A)](https://github.com/Alex313031/thorium/commits/main/)
