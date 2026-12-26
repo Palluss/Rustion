@@ -21,15 +21,15 @@ As duas opções são para x86-64. A prévia AVX2 abriu uma página de teste no 
 
 ## Windows
 
-No Windows 11 x64, baixe o inicializador [AVX2](https://github.com/Palluss/Rustion/releases/download/v0.1.0-preview.1/Rustion-Preview-0.1.0-AVX2.exe) ou [AVX-512](https://github.com/Palluss/Rustion/releases/download/v0.1.0-preview.1/Rustion-Preview-0.1.0-AVX512.exe) e o [arquivo de verificação](https://github.com/Palluss/Rustion/releases/download/v0.1.0-preview.1/SHA256SUMS). Confira o SHA-256 do arquivo com o valor publicado em **SHA256SUMS**. No PowerShell, abra a pasta de downloads e execute:
+No Windows 11 x64, baixe o inicializador [AVX2](https://github.com/Palluss/Rustion/releases/download/v0.1.1-preview.1/Rustion-Preview-0.1.1-AVX2.exe) ou [AVX-512](https://github.com/Palluss/Rustion/releases/download/v0.1.1-preview.1/Rustion-Preview-0.1.1-AVX512.exe) e o [arquivo de verificação](https://github.com/Palluss/Rustion/releases/download/v0.1.1-preview.1/SHA256SUMS). Confira o SHA-256 do arquivo com o valor publicado em **SHA256SUMS**. No PowerShell, abra a pasta de downloads e execute:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\Rustion*.exe
 ```
 
-Quando os valores coincidirem, abra o executável. Na primeira abertura, ele baixa cerca de 381 MB do Thorium, confere o arquivo e cria um perfil separado. Reserve 1,5 GB livres. O motor desta prévia é fixo e o Rustion não o atualiza automaticamente.
+Quando os valores coincidirem, abra o executável. Na primeira abertura, ele baixa cerca de 381 MB do Thorium, confere o arquivo e cria um perfil separado. O instalador cria um atalho **Rustion AVX2** ou **Rustion AVX512** na área de trabalho. Após a instalação, você pode excluir o EXE de Downloads. Reserve 1,5 GB livres. O motor desta prévia é fixo e o Rustion não o atualiza automaticamente.
 
-Os EXEs não têm assinatura digital. Os testes foram feitos no Wine. O motor AVX2 iniciou, mas a janela fechou. A navegação no Windows nativo ainda precisa ser validada. Consulte o [guia do Windows](rustion/windows/README.md) para ver as pastas usadas, os testes e a remoção.
+Os EXEs não têm assinatura digital. Consulte o [guia do Windows](rustion/windows/README.md) para ver as pastas usadas, os testes e a remoção.
 
 ## Linux
 
