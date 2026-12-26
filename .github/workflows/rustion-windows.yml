@@ -1,0 +1,22 @@
+name: Rustion Windows
+on:
+  push:
+    branches: [fix/windows-desktop-preview2, rustion]
+    paths: ['rustion/windows/**', '.github/workflows/rustion-windows.yml']
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            rustion/windows
+            logos/Rustion
+          persist-credentials: false
+      - name: Check installation and reopening on Windows
+        shell: pwsh
+        working-directory: rustion/windows
+        run: ./desktop-test.ps1
