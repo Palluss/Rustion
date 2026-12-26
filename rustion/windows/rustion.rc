@@ -1,8 +1,8 @@
 1 ICON "../../logos/Rustion/rustion.ico"
 1 24 "app.manifest"
 1 VERSIONINFO
-FILEVERSION 0,1,0,1
-PRODUCTVERSION 0,1,0,1
+FILEVERSION 0,1,1,1
+PRODUCTVERSION 0,1,1,1
 FILEOS 0x40004
 FILETYPE 1
 BEGIN
@@ -15,9 +15,9 @@ BEGIN
 #else
    VALUE "FileDescription", "Rustion Preview AVX2"
 #endif
-   VALUE "FileVersion", "0.1.0.1"
+   VALUE "FileVersion", "0.1.1.1"
    VALUE "ProductName", "Rustion"
-   VALUE "ProductVersion", "0.1.0-preview.1"
+   VALUE "ProductVersion", "0.1.1-preview.1"
   END
  END
  BLOCK "VarFileInfo"

@@ -204,6 +204,32 @@ fn browser(root: &Path) -> Command {
     cmd
 }
 
+fn desktop_install(root: &Path) -> io::Result<()> {
+    let launcher = root.join("Rustion.exe");
+    let source = std::env::current_exe()?;
+    if launcher.exists() && launcher.canonicalize()? == source.canonicalize()? {
+        return Ok(());
+    }
+    let _lock = reserve(root)?;
+    let temp = root.join("Rustion.new");
+    fs::copy(source, &temp)?;
+    fs::rename(temp, &launcher)?;
+    let link = folder(0x10)?.join(format!("Rustion {CPU}.lnk"));
+    let shell = folder(0x25)?.join(r"WindowsPowerShell\v1.0\powershell.exe");
+    run(
+        Command::new(shell)
+            .env("RUSTION_EXE", &launcher)
+            .env("RUSTION_LINK", &link)
+            .args(["-NoProfile", "-NonInteractive", "-Command"])
+            .arg(include_str!("shortcut.ps1")),
+        30,
+    )?;
+    if !link.is_file() {
+        return Err(Error::other("Atalho ausente"));
+    }
+    Ok(())
+}
+
 fn launch() -> io::Result<()> {
     const LOCAL_APP_DATA: i32 = 0x1c;
     const DETACHED_PROCESS: u32 = 8;
@@ -214,9 +240,15 @@ fn launch() -> io::Result<()> {
     fs::create_dir_all(&root)?;
     prepare(&root)?;
     fs::create_dir_all(root.join("Profile"))?;
+    let shortcut = desktop_install(&root);
     // The browser must outlive the bootstrapper.
     let _browser = browser(&root).creation_flags(DETACHED_PROCESS).spawn()?;
-    Ok(())
+    shortcut.map_err(|e| {
+        Error::other(format!(
+            "Não foi possível instalar o atalho. Abra o EXE novamente. Pasta: {}. {e}",
+            root.display()
+        ))
+    })
 }
 
 fn main() -> ExitCode {

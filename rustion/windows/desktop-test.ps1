@@ -4,11 +4,28 @@ if ($env:GITHUB_ACTIONS -ne 'true') { throw 'Requires disposable CI runner' }
 $desktop = [Environment]::GetFolderPath('DesktopDirectory')
 $link = Join-Path $desktop 'Rustion AVX2.lnk'
 $root = "$env:LOCALAPPDATA\Rustion\Preview-159.0.8154.74-AVX2"
-$download = "$PWD\Rustion-Preview-0.1.0-AVX2.exe"
-Invoke-WebRequest 'https://github.com/Palluss/Rustion/releases/download/v0.1.0-preview.1/Rustion-Preview-0.1.0-AVX2.exe' -OutFile $download
-if ((Get-FileHash $download).Hash -ne '5275f6e13816ec1bbf4b99ab4f8a4a195a5ff3f84ee19935185551fcbc3f9407') { throw 'Unexpected executable' }
+$download = "$env:RUNNER_TEMP\Rustion instalação AVX2.exe"
+Copy-Item ../../release/Rustion-Preview-0.1.1-AVX2.exe $download
 $p = Start-Process $download -PassThru -NoNewWindow
 if (!$p.WaitForExit(240000) -or $p.ExitCode -ne 0) { throw 'Launch failed' }
-Write-Output "Engine installed: $(Test-Path $root\Engine\BIN\thorium.exe)"
-Write-Output "Launcher installed: $(Test-Path $root\Rustion.exe)"
 if (!(Test-Path $link)) { throw 'Desktop shortcut missing' }
+$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+if ($shortcut.TargetPath -ne "$root\Rustion.exe") { throw 'Wrong target' }
+if ((Get-FileHash $download).Hash -ne (Get-FileHash $shortcut.TargetPath).Hash) { throw 'Wrong launcher' }
+Remove-Item $download
+$engine = Get-Item "$root\Engine\BIN\thorium.exe"
+$marker = "$root\Profile\reopen-test.txt"
+Set-Content $marker 'preserved'
+function Get-RustionWindow {
+    Get-Process thorium -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $engine.FullName -and $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+}
+Start-Sleep -Seconds 6
+$browser = Get-RustionWindow
+if (!$browser) { throw 'Missing first browser window' }
+if (!$browser.CloseMainWindow() -or !$browser.WaitForExit(30000)) { throw 'Browser did not close' }
+Start-Process $link
+Start-Sleep -Seconds 10
+if (!(Get-RustionWindow)) { throw 'Could not reopen from desktop' }
+if ((Get-Content $marker) -ne 'preserved') { throw 'Profile lost' }
+if ((Get-Item $engine.FullName).CreationTimeUtc -ne $engine.CreationTimeUtc) { throw 'Engine replaced' }
+Write-Output 'Reopened from desktop after deleting the download. Profile and engine preserved.'

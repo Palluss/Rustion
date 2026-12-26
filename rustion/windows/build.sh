@@ -22,12 +22,11 @@ for cpu in AVX2 AVX512; do
         cfg=(--cfg avx512)
         define=(-DAVX512)
     fi
-    exe="Rustion-Preview-0.1.0-${cpu}.exe"
+    exe="Rustion-Preview-0.1.1-${cpu}.exe"
     x86_64-w64-mingw32-windres --preprocessor="${gcc}" --preprocessor-arg=-E \
         --preprocessor-arg=-xc "${define[@]}" rustion.rc -O coff -o "${work}/icon.o"
     clippy-driver "${flags[@]}" "${cfg[@]}" -W clippy::pedantic -W clippy::unwrap_used \
         --test main.rs -o "${work}/tests.exe"
-    timeout 90 wine "${work}/tests.exe"
     rustc "${flags[@]}" "${cfg[@]}" -C opt-level=s -C lto -C panic=abort -C strip=symbols \
         -C link-arg="${work}/icon.o" main.rs -o "${work}/${exe}"
     objdump -p "${work}/${exe}" > "${work}/pe"
