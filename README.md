@@ -27,7 +27,14 @@ No Windows 11 x64, baixe o inicializador [AVX2](https://github.com/Palluss/Rusti
 Get-FileHash -Algorithm SHA256 .\Rustion*.exe
 ```
 
-Quando os valores coincidirem, abra o executável. Na primeira abertura, ele baixa cerca de 381 MB do Thorium, confere o arquivo e cria um perfil separado. O instalador cria um atalho **Rustion AVX2** ou **Rustion AVX512** na área de trabalho. Após a instalação, você pode excluir o EXE de Downloads. Reserve 1,5 GB livres. O motor desta prévia é fixo e o Rustion não o atualiza automaticamente.
+**Primeira abertura no Windows.** Depois de conferir o SHA-256, abra o EXE pela lista de downloads do navegador (Ctrl+J). Assim você não depende do duplo clique no gerenciador de arquivos. Mantenha o SmartScreen ativo. Se o Windows bloquear o arquivo, interrompa a instalação.
+
+**Para abrir de novo**, use o atalho da área de trabalho. Se ele não aparecer e a instalação já tiver terminado, pressione Win+R e informe o caminho da variante instalada.
+
+- AVX2 — `%LOCALAPPDATA%\Rustion\Preview-159.0.8154.74-AVX2\Rustion.exe`
+- AVX-512 — `%LOCALAPPDATA%\Rustion\Preview-159.0.8154.74-AVX512\Rustion.exe`
+
+Na primeira abertura, ele baixa cerca de 381 MB do Thorium, confere o arquivo e cria um perfil separado. O instalador cria um atalho **Rustion AVX2** ou **Rustion AVX512** na área de trabalho. Após a instalação, você pode excluir o EXE de Downloads. Reserve 1,5 GB livres. O motor desta prévia é fixo e o Rustion não o atualiza automaticamente.
 
 Os EXEs não têm assinatura digital. Consulte o [guia do Windows](rustion/windows/README.md) para ver as pastas usadas, os testes e a remoção.
 
