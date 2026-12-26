@@ -26,6 +26,7 @@ fn profile_and_sandbox() {
         cmd.get_args().collect::<Vec<_>>(),
         [
             r"--user-data-dir=C:\Usuário com espaço\Rustion\Profile",
+            "--no-first-run",
             "--no-default-browser-check"
         ]
     );

@@ -200,6 +200,7 @@ fn browser(root: &Path) -> Command {
     let mut cmd = Command::new(bin.join("thorium.exe"));
     cmd.current_dir(bin)
         .arg(profile)
+        .arg("--no-first-run")
         .arg("--no-default-browser-check");
     cmd
 }

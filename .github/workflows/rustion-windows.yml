@@ -10,7 +10,7 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           sparse-checkout: |
             rustion/windows
@@ -23,7 +23,7 @@ jobs:
         shell: pwsh
         working-directory: rustion/windows
         run: ./desktop-test.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Rustion-Windows
           path: release/Rustion-Preview-0.1.1-*.exe

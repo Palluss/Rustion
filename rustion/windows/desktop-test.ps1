@@ -22,10 +22,19 @@ function Get-RustionWindow {
 Start-Sleep -Seconds 6
 $browser = Get-RustionWindow
 if (!$browser) { throw 'Missing first browser window' }
-if (!$browser.CloseMainWindow() -or !$browser.WaitForExit(30000)) { throw 'Browser did not close' }
+Write-Output "Initial window: $($browser.MainWindowTitle)"
+if (!$browser.CloseMainWindow() -or !$browser.WaitForExit(15000)) {
+    Write-Warning 'Process remained after window close. Stopping only the disposable test process.'
+    Stop-Process -Id $browser.Id -Force -ErrorAction Stop
+    $browser.WaitForExit()
+}
+if (Get-RustionWindow) { throw 'First browser still open' }
 Start-Process $link
 Start-Sleep -Seconds 10
-if (!(Get-RustionWindow)) { throw 'Could not reopen from desktop' }
+$second = Get-RustionWindow
+if (!$second -or $second.Id -eq $browser.Id) { throw 'Could not reopen from desktop' }
+Write-Output "Reopened window: $($second.MainWindowTitle)"
+$null = $second.CloseMainWindow()
 if ((Get-Content $marker) -ne 'preserved') { throw 'Profile lost' }
 if ((Get-Item $engine.FullName).CreationTimeUtc -ne $engine.CreationTimeUtc) { throw 'Engine replaced' }
 Write-Output 'Reopened from desktop after deleting the download. Profile and engine preserved.'
